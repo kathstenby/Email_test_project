@@ -1,0 +1,39 @@
+From: Erin Evans <erin.evans@example.com>
+To: Kath Stenby <kath@example.com>
+Cc: Alice Adams <alice.adams@example.com>
+Bcc: Bob Brown <bob.brown@example.com>, Gina Grant <gina.grant@example.com>
+Subject: Config and log from the failed run
+Date: Tue, 08 Dec 2026 15:55:00 -0700
+Message-ID: <10_two_attachments.1796770500@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3307288736644199318=="
+
+--===============3307288736644199318==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Kath,
+
+Attached are the config file and the log from the failed run.
+
+Erin
+
+--===============3307288736644199318==
+Content-Type: application/json
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="config.json"
+MIME-Version: 1.0
+
+ewogICJlbnYiOiAic3RhZ2luZyIsCiAgInJldHJpZXMiOiAyLAogICJ0aW1lb3V0X3MiOiAzMAp9
+Cg==
+
+--===============3307288736644199318==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="run.log"
+MIME-Version: 1.0
+
+MjAyNi0xMi0wOCAxNTo0MDowMiBJTkZPIHN0YXJ0CjIwMjYtMTItMDggMTU6NDA6MzEgRVJST1Ig
+ZXhwb3J0X3BkZiB0aW1lZCBvdXQKMjAyNi0xMi0wOCAxNTo0MDozMiBJTkZPIGVuZAo=
+
+--===============3307288736644199318==--

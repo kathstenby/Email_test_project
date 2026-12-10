@@ -1,0 +1,65 @@
+From: Kath Stenby <kath@example.com>
+To: Alice Adams <alice.adams@example.com>
+Cc: Bob Brown <bob.brown@example.com>
+Bcc: user1 bcc <user1.bcc@example.com>,
+ user2 bcc <user2.bcc@example.com>,
+ user3 bcc <user3.bcc@example.com>,
+ user4 bcc <user4.bcc@example.com>,
+ user5 bcc <user5.bcc@example.com>,
+ user6 bcc <user6.bcc@example.com>,
+ user7 bcc <user7.bcc@example.com>,
+ user8 bcc <user8.bcc@example.com>,
+ user9 bcc <user9.bcc@example.com>,
+ user10 bcc <user10.bcc@example.com>,
+ user11 bcc <user11.bcc@example.com>,
+ user12 bcc <user12.bcc@example.com>,
+ user13 bcc <user13.bcc@example.com>,
+ user14 bcc <user14.bcc@example.com>,
+ user15 bcc <user15.bcc@example.com>,
+ user16 bcc <user16.bcc@example.com>,
+ user17 bcc <user17.bcc@example.com>,
+ user18 bcc <user18.bcc@example.com>,
+ user19 bcc <user19.bcc@example.com>,
+ user20 bcc <user20.bcc@example.com>,
+ user21 bcc <user21.bcc@example.com>,
+ user22 bcc <user22.bcc@example.com>,
+ user23 bcc <user23.bcc@example.com>,
+ user24 bcc <user24.bcc@example.com>,
+ user25 bcc <user25.bcc@example.com>,
+ user26 bcc <user26.bcc@example.com>,
+ user27 bcc <user27.bcc@example.com>,
+ user28 bcc <user28.bcc@example.com>,
+ user29 bcc <user29.bcc@example.com>,
+ user30 bcc <user30.bcc@example.com>,
+ user31 bcc <user31.bcc@example.com>,
+ user32 bcc <user32.bcc@example.com>,
+ user33 bcc <user33.bcc@example.com>,
+ user34 bcc <user34.bcc@example.com>,
+ user35 bcc <user35.bcc@example.com>,
+ user36 bcc <user36.bcc@example.com>,
+ user37 bcc <user37.bcc@example.com>,
+ user38 bcc <user38.bcc@example.com>,
+ user39 bcc <user39.bcc@example.com>,
+ user40 bcc <user40.bcc@example.com>,
+ user41 bcc <user41.bcc@example.com>,
+ user42 bcc <user42.bcc@example.com>,
+ user43 bcc <user43.bcc@example.com>,
+ user44 bcc <user44.bcc@example.com>,
+ user45 bcc <user45.bcc@example.com>,
+ user46 bcc <user46.bcc@example.com>,
+ user47 bcc <user47.bcc@example.com>,
+ user48 bcc <user48.bcc@example.com>,
+ user49 bcc <user49.bcc@example.com>,
+ user50 bcc <user50.bcc@example.com>
+Subject: Large BCC test - 50 recipients
+Date: Thu, 10 Dec 2026 09:00:00 -0700
+Message-ID: <16_fifty_bcc.1796918400@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi all,
+
+This is a test email sent to 50 BCC recipients.
+
+Kath

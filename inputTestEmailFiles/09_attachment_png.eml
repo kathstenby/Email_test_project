@@ -1,0 +1,29 @@
+From: Dave Diaz <dave.diaz@example.com>
+To: QA Team <qa-team@example.com>
+Cc: Kath Stenby <kath@example.com>
+Subject: Screenshot of the failure
+Date: Tue, 08 Dec 2026 13:40:00 -0700
+Message-ID: <09_attachment_png.1796762400@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5833766221878083207=="
+
+--===============5833766221878083207==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Team,
+
+Screenshot attached. It is a 1x1 pixel placeholder image.
+
+Dave
+
+--===============5833766221878083207==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="failure_screenshot.png"
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLv
+AAAAAElFTkSuQmCC
+
+--===============5833766221878083207==--

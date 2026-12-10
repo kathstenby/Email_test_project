@@ -1,0 +1,29 @@
+From: Alice Adams <alice.adams@example.com>
+To: Kath Stenby <kath@example.com>
+Cc: Bob Brown <bob.brown@example.com>
+Subject: Agenda for Monday
+Date: Mon, 07 Dec 2026 10:00:00 -0700
+Message-ID: <06_attachment_txt.1796662800@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0857498115984913487=="
+
+--===============0857498115984913487==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Kath,
+
+The agenda for Monday is attached.
+
+Alice
+
+--===============0857498115984913487==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="agenda.txt"
+MIME-Version: 1.0
+
+TW9uZGF5IGFnZW5kYQoxLiBSZWdyZXNzaW9uIHN0YXR1cwoyLiBFeHBvcnQgbW9kdWxlIGZhaWx1
+cmVzCjMuIFJlbGVhc2UgY2hlY2tsaXN0Cg==
+
+--===============0857498115984913487==--

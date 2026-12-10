@@ -1,0 +1,283 @@
+==============================================================================
+TESTING DOCUMENT - REQUIREMENT 42: USER IDENTIFIED SPAM
+==============================================================================
+Application script : backEndApp_check_Spam.py
+Test script        : testCases_spamCheck.py
+Results file       : test_Results_Req_42_user_identified_spam_YYYY_MM_DD_HHhr_MMmin.txt
+Project folder     : <home>/Documents/Email_test_project
+                     Windows: C:\Users\<user>\Documents\Email_test_project
+                     macOS  : /Users/<user>/Documents/Email_test_project
+                     (found by get_project_dir() in project_paths.py; run
+                     "python project_paths.py" to see which folder is used)
+
+
+1. PURPOSE
+------------------------------------------------------------------------------
+backEndApp_check_Spam.py goes through every user's folder in
+inputUserFolder. Any email whose 'From' address is at the spam domain
+spamEmail.com is moved into that user's spamFolder. The rules are:
+
+  Rule 1  Spam is identified by the From address domain: spamEmail.com,
+          in any letter case (spamemail.com, SPAMEMAIL.COM), including
+          subdomains (e.g. mail.spamEmail.com).
+  Rule 2  Spam is moved (not copied) from the user's main folder into
+          that user's spamFolder, unchanged.
+  Rule 3  Email that is not spam stays in the user's main folder.
+  Rule 4  Running the script again never puts a duplicate in a
+          spamFolder, even if the same spam has been delivered again.
+
+testCases_spamCheck.py checks that these rules are followed for every user
+and writes a PASS / FAIL results file.
+
+
+2. FILES AND FOLDERS
+------------------------------------------------------------------------------
+  inputTestEmailFiles\         Source test emails (.eml). Never changed.
+  inputUserFolder\<User>\      Each user's main folder (inbox).
+  inputUserFolder\<User>\spamFolder\
+                               Each user's spam folder.
+  backEndApp.py                Delivers the emails (Requirement 159). Must
+                               run before the spam check.
+  backEndApp_check_Spam.py     Moves spam into spamFolders (the
+                               application). Needs backEndApp.py in the
+                               same folder (it reuses its email reading
+                               code).
+  clear_all_data.py            Deletes all delivered .eml files, including
+                               the spamFolders; keeps every folder.
+  testCases_spamCheck.py       The Requirement 42 test cases.
+  test_report.py               Shared code that writes the results files.
+  test_all.py                  Runs the whole pipeline and both test
+                               scripts (see section 5).
+  project_paths.py             get_project_dir(): finds the project folder
+                               on Windows or macOS without a hard-coded
+                               user name. Override with the environment
+                               variable EMAIL_TEST_PROJECT_DIR.
+
+
+3. DATA SETUP
+------------------------------------------------------------------------------
+3.1 Test emails (inputTestEmailFiles)
+
+The same 19 test emails are used as for Requirement 159 (see
+Testing_Doc_Req_159.txt). Five of them are spam, all sent from
+user@spamEmail.com:
+
+  File                          Recipients                         Copies
+  ----------------------------  ---------------------------------  ------
+  11_spam_prize.eml             To: kath@example.com                    1
+  12_spam_pills.eml             To: kath@example.com                    1
+  13_spam_inheritance.eml       To: undisclosed-recipients:;            1
+                                Bcc: kath@example.com
+  14_spam_account_alert.eml     To: kath@example.com                    1
+  15_spam_weight_loss.eml       To: kath@example.com                    2
+                                Cc: promo-list@example.com
+                                                                   ------
+                                Total spam copies                       6
+
+So after the spam check:
+  * Kath Stenby's spamFolder has 5 emails (11 to 15).
+  * promo-list@example.com's spamFolder has 1 email (15).
+  * Every other spamFolder is empty.
+  * The other 14 emails (99 copies) stay in the users' main folders.
+
+Together the spam emails cover a To recipient, a Cc recipient, a Bcc-only
+recipient, and a recipient given only as an address with no name. The spam
+emails also have Return-Path before From, so delivery has to move From to
+the top.
+
+The tests require at least one spam email in the test data (TC 01). If
+inputTestEmailFiles is missing or has no .eml files, the scripts stop with:
+
+  ERROR: Test data is not properly set. No .eml files found in ...
+
+3.2 Required starting state
+
+backEndApp_check_Spam.py works on emails that are already delivered, so
+backEndApp.py must be run first. Each user folder needs a spamFolder;
+backEndApp.py creates one for every user folder, and the spam check also
+creates it if missing.
+
+3.3 Resetting the data
+
+  python clear_all_data.py
+
+Empties every main folder and every spamFolder. All folders are kept.
+
+
+4. FLOW: RUNNING backEndApp_check_Spam.py
+------------------------------------------------------------------------------
+  python backEndApp.py                 (deliver first)
+  python backEndApp_check_Spam.py
+
+  For each user folder in inputUserFolder:
+    Step 1  Make sure the user's spamFolder exists.
+    Step 2  Read the Message-ID of every email already in the spamFolder.
+    Step 3  For each .eml file in the user's main folder (not the
+            spamFolder):
+              a. Read the From address. If its domain is not spamEmail.com
+                 (or a subdomain), leave the email where it is.
+              b. If the spamFolder already holds an email with the same
+                 Message-ID (or, with no Message-ID, the same file name),
+                 it is a duplicate: delete the copy in the main folder and
+                 do not add it again.
+              c. Otherwise move the email into the spamFolder. If a
+                 different email already has that file name, save it as
+                 name_1.eml, name_2.eml, ... instead of overwriting.
+    Step 4  Print what was moved, e.g.
+              Kath Stenby: moved 5 to spamFolder, 0 duplicate(s) already
+              there
+
+  Finally print the totals:
+    Done. Moved 6 spam email(s); 0 duplicate(s) not copied again.
+
+Running it again straight away moves nothing. Running backEndApp.py again
+re-delivers the spam to the main folders; the next spam check then finds
+them as duplicates and removes them from the main folders.
+
+
+5. RUNNING THE TESTS
+------------------------------------------------------------------------------
+Full run (recommended):
+
+  python test_all.py
+
+  Step 1  clear_all_data.py           clear delivered emails
+  Step 2  backEndApp.py               deliver the test emails
+  Step 3  testCases_emailDelivery.py  Requirement 159 tests
+  Step 4  backEndApp_check_Spam.py    move spam (this document)
+  Step 5  testCases_spamCheck.py      Requirement 42 tests (this document)
+
+If any step fails, the remaining steps are not run. Both results files from
+one test_all.py run share the same date and time in their names, e.g.
+  test_Results_Req_159_2026_12_10_09hr_13min.txt
+  test_Results_Req_42_user_identified_spam_2026_12_10_09hr_13min.txt
+
+Requirement 42 tests only:
+
+  python testCases_spamCheck.py
+
+
+6. WHAT testCases_spamCheck.py TESTS
+------------------------------------------------------------------------------
+6.1 How the test works
+
+  1. Checks the test data first. With no data, no test runs and the
+     results file records the error with OVERALL RESULT: FAIL.
+  2. Works out the expected result independently of the app: which emails
+     are spam (From domain spamEmail.com, any case, or a subdomain), who
+     received each one (To, Cc, Bcc), and so which spam each user's
+     spamFolder should hold.
+  3. In a new temporary folder, runs backEndApp.py, records every
+     delivered copy, then runs backEndApp_check_Spam.py. The real
+     inputUserFolder is never read or changed by the tests. The temporary
+     folder is deleted afterwards.
+  4. Runs the 9 test cases below. A failure names the exact email,
+     recipient type and recipient (or user folder).
+
+6.2 Test cases
+
+  TC   Test case                                     What it checks     Checks*
+  ---  --------------------------------------------  -----------------  -------
+  01   test_test_data_has_spam                       The test data          1
+                                                     has at least one
+                                                     spam email
+  02   test_spam_moved_to_spam_folder                Rule 2: every To,      6
+                                                     Cc and Bcc
+                                                     recipient of a
+                                                     spam email has it
+                                                     in their
+                                                     spamFolder
+  03   test_spam_removed_from_main_folder            Rule 2: no spam is     6
+                                                     left in any
+                                                     recipient's main
+                                                     folder
+  04   test_spam_unchanged_after_move                Rule 2: each moved     6
+                                                     spam email is
+                                                     byte-for-byte the
+                                                     delivered copy
+  05   test_non_spam_stays_in_main_folder            Rule 3: non-spam      99
+                                                     is in the main
+                                                     folder and not in
+                                                     the spamFolder
+  06   test_only_spam_recipients_have_spam           Reverse test: each    79
+                                                     spamFolder holds
+                                                     exactly that
+                                                     user's spam,
+                                                     nothing else (one
+                                                     check per user)
+  07   test_spam_folder_email_count                  Total emails in        1
+                                                     all spamFolders =
+                                                     expected (6)
+  08   test_rerun_spam_check_no_duplicates           Rule 4: running        1
+                                                     the spam check
+                                                     again changes
+                                                     nothing
+  09   test_redeliver_then_spam_check_no_duplicates  Rule 4: delivering     1
+                                                     again, then the
+                                                     spam check, leaves
+                                                     everything as it
+                                                     was
+                                                                        -----
+                                                     Total checks         200
+
+  * Check counts are for the current 19 test emails (5 spam). They change
+    automatically when test emails are added or removed.
+
+6.3 Reverse test (TC 06)
+
+TC 02 proves each spam recipient has the spam. TC 06 proves no other user
+does, and that no non-spam email ended up in a spamFolder: every user's
+spamFolder must contain exactly their expected spam, which for most users
+is nothing.
+
+
+7. RESULTS FILE
+------------------------------------------------------------------------------
+Each run writes
+  test_Results_Req_42_user_identified_spam_YYYY_MM_DD_HHhr_MMmin.txt
+in the project folder, named with the 24-hour US Mountain time (MST/MDT)
+when the run started.
+
+The file contains:
+  * Header: script, start time, test data folder, number of test emails.
+  * One entry per test case: TC number, PASS or FAIL, description, checks
+    passed and failed, and for each failure the email / recipient or user.
+  * Summary: test cases run / passed / failed, total checks, the checks
+    broken down by category, duration, and OVERALL RESULT (PASS or FAIL).
+
+Summary categories (expected values with the current data):
+
+  Test data contains spam                                     :    1
+  To recipients (spam moved to spamFolder)                    :    4
+  CC recipients (spam moved to spamFolder)                    :    1
+  BCC recipients (spam moved to spamFolder)                   :    1
+  Spam removed from user's main folder                        :    6
+  Spam email unchanged after move                             :    6
+  Non-spam email stays in user's main folder                  :   99
+  Reverse test where users did not receive spam in spamFolder :   79
+  User (spamFolder) emails                                    :    6
+                                                       (expected 6)
+  Re-run spam check (no duplicates)                           :    1
+  Re-deliver + spam check (no duplicates)                     :    1
+
+On the "User (spamFolder) emails" line the first number is the number of
+spam emails actually found in all spamFolders; it must equal the expected
+number.
+
+A run in the same minute as an earlier one overwrites that minute's file.
+
+
+8. NOTES AND LIMITATIONS
+------------------------------------------------------------------------------
+  * Only the From domain is used to identify spam. The X-Spam-Flag header
+    in the spam test emails is not used.
+  * The spam domain is set in two places on purpose: SPAM_DOMAINS in
+    backEndApp_check_Spam.py (the app) and SPAM_DOMAINS in
+    testCases_spamCheck.py (the requirement the test checks against). If
+    the requirement adds a domain, update both.
+  * The tests check the scripts' behaviour in a temporary folder, not the
+    contents of the real inputUserFolder.
+  * Requirement 159's test TC 11 (test_spam_folders_are_empty) expects
+    empty spamFolders. It runs before the spam check, so it is not
+    affected by this requirement.
+==============================================================================

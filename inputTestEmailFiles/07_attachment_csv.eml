@@ -1,0 +1,30 @@
+From: Bob Brown <bob.brown@example.com>
+To: Kath Stenby <kath@example.com>, Carol Chen <carol.chen@example.com>
+Cc: Dave Diaz <dave.diaz@example.com>
+Bcc: Erin Evans <erin.evans@example.com>
+Subject: Test results export
+Date: Mon, 07 Dec 2026 11:20:00 -0700
+Message-ID: <07_attachment_csv.1796667600@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5083884887587314888=="
+
+--===============5083884887587314888==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi all,
+
+Attached is the CSV of last night's results.
+
+Bob
+
+--===============5083884887587314888==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="results.csv"
+MIME-Version: 1.0
+
+dGVzdF9pZCxuYW1lLHJlc3VsdApUMDAxLGxvZ2luLHBhc3MKVDAwMixleHBvcnRfcGRmLGZhaWwK
+VDAwMyxsb2dvdXQscGFzcwo=
+
+--===============5083884887587314888==--

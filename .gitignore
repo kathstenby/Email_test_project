@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Delivered mail: recreated by running test_all.py (backEndApp.py)
+inputUserFolder/
+outputUserFolder/
+
+# Test results: only the latest run is committed (see README / commit).
+# New runs create new files; add the ones you want to keep with git add -f.
+test_Results_*.txt
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

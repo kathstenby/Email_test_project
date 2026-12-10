@@ -1,0 +1,30 @@
+From: Erin Evans <erin.evans@example.com>
+To: Kath Stenby <kath@example.com>
+Cc: Alice Adams <alice.adams@example.com>
+Bcc: Bob Brown <bob.brown@example.com>
+Subject: Notes from today's meeting
+Date: Mon, 07 Dec 2026 16:45:00 -0700
+Message-ID: <05_to_cc_bcc_with_attachment.1796687100@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5066210895007241905=="
+
+--===============5066210895007241905==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Kath,
+
+Attached are the notes from today's meeting.
+
+Erin
+
+--===============5066210895007241905==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="meeting_notes.txt"
+MIME-Version: 1.0
+
+TWVldGluZyBub3RlcwotIFJldmlld2VkIHJlZ3Jlc3Npb24gZmFpbHVyZXMKLSBOZXh0IHJ1biBG
+cmlkYXkK
+
+--===============5066210895007241905==--

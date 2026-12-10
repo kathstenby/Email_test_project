@@ -1,0 +1,27 @@
+From: Kath Stenby <kath@example.com>
+To: "O'Brien, Seán" <sean.o'brien@example.com>
+Cc: "Ann-Marie (QA) [Lead]" <ann-marie+qa@example.com>,
+ "Dollar $ & Percent % Team" <dollar$percent%team@example.com>
+Bcc: "Hash #1 {Brace} ~Tilde~" <hash#1{brace}~tilde~@example.com>,
+ "Caret ^ Equals = Plus +" <caret^equals=plus+@example.com>,
+ "Bang! Backtick` Under_score" <bang!backtick`under_score@example.com>,
+ "Semi; Comma, At @ Sign" <semi.comma.at@example.com>,
+ "Zoë Ångström" <zoe.angstrom@example.com>,
+ "José Müller-Łukasiewicz" <jose.muller@example.com>,
+ "Quoted Local Part" <"first last"@example.com>
+Subject: Special characters test: !#$%&'()+,-;=@[]^_`{}~ äöü
+Date: Thu, 10 Dec 2026 10:30:00 -0700
+Message-ID: <17_special_characters.1796923800@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi all,
+
+This email tests names and addresses with special characters
+that Windows allows in folder names:
+
+  ! # $ % & ' ( ) + , - ; = @ [ ] ^ _ ` { } ~
+  plus accented letters: é ë Å ö ü Ł
+
+Kath

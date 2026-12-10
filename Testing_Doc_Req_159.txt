@@ -1,0 +1,295 @@
+==============================================================================
+TESTING DOCUMENT - REQUIREMENT 159: EMAIL DELIVERY (To / Cc / Bcc)
+==============================================================================
+Application script : backEndApp.py
+Test script        : testCases_emailDelivery.py
+Results file       : test_Results_Req_159_YYYY_MM_DD_HHhr_MMmin.txt
+Project folder     : <home>/Documents/Email_test_project
+                     Windows: C:\Users\<user>\Documents\Email_test_project
+                     macOS  : /Users/<user>/Documents/Email_test_project
+                     (found by get_project_dir() in project_paths.py; run
+                     "python project_paths.py" to see which folder is used)
+
+
+1. PURPOSE
+------------------------------------------------------------------------------
+backEndApp.py delivers each test email (.eml file) into the mailbox folder of
+every person it is addressed to. The rules are:
+
+  Rule 0  The 'From' line is moved to the top of every delivered copy.
+  Rule 1  Every To and Cc recipient gets a copy with the Bcc line removed,
+          so they cannot see who was Bcc'd.
+  Rule 2  Every Bcc recipient gets their own copy whose Bcc line shows only
+          their own address, so no Bcc recipient can see the other Bcc
+          recipients.
+
+testCases_emailDelivery.py checks that these rules are followed for every
+test email and every recipient, and writes a PASS / FAIL results file.
+
+
+2. FILES AND FOLDERS
+------------------------------------------------------------------------------
+  inputTestEmailFiles\         Source test emails (.eml). Never changed by
+                               any script.
+  inputUserFolder\             One folder per user (mailbox). Delivered
+                               emails are written here.
+  inputUserFolder\<User>\spamFolder\
+                               Each user's spam folder (used by
+                               Requirement 42; empty after delivery).
+  backEndApp.py                Delivers the emails (the application).
+  clear_all_data.py            Deletes all delivered .eml files; keeps every
+                               user folder and spamFolder.
+  testCases_emailDelivery.py   The Requirement 159 test cases.
+  test_report.py               Shared code that writes the results files.
+  test_all.py                  Runs the whole pipeline and both test
+                               scripts (see section 5).
+  project_paths.py             get_project_dir(): finds the project folder
+                               on Windows or macOS without a hard-coded
+                               user name. Override with the environment
+                               variable EMAIL_TEST_PROJECT_DIR.
+
+
+3. DATA SETUP
+------------------------------------------------------------------------------
+3.1 Test emails (inputTestEmailFiles)
+
+There are 19 test emails. Each covers a different delivery situation:
+
+  File                               What it covers
+  ---------------------------------  -----------------------------------------
+  01_to_only.eml                     One To recipient, no Cc or Bcc
+  02_to_and_cc.eml                   Two To recipients and one Cc
+  03_to_cc_bcc.eml                   To, two Cc and one Bcc
+  04_multiple_bcc.eml                Two Bcc recipients (must not see each
+                                     other)
+  05_to_cc_bcc_with_attachment.eml   To, Cc, Bcc and a text attachment
+  06_attachment_txt.eml              .txt attachment
+  07_attachment_csv.eml              .csv attachment, with a Bcc
+  08_attachment_pdf.eml              .pdf attachment, with a Bcc
+  09_attachment_png.eml              .png image attachment
+  10_two_attachments.eml             Two attachments (.json and .log), two Bcc
+  11_spam_prize.eml to               Five spam emails from spamEmail.com
+  15_spam_weight_loss.eml            (delivered normally here; moved to spam
+                                     under Requirement 42). 13 is Bcc-only
+                                     with "undisclosed-recipients:;" in To.
+  16_fifty_bcc.eml                   50 Bcc recipients ("user1 bcc" to
+                                     "user50 bcc"), Bcc line spread over
+                                     several lines
+  17_special_characters.eml          Names and addresses using every special
+                                     character Windows allows in folder
+                                     names: ! # $ % & ' ( ) + , - ; = @ [ ] ^
+                                     _ ` { } ~ , accented letters, and a
+                                     quoted address ("first last"@...)
+  18_german.eml                      German names, subject and body
+                                     (umlauts, ß), encoded the way real mail
+                                     programs send them
+  19_japanese.eml                    Japanese names, subject and body,
+                                     base64 encoded
+
+With this data a full delivery produces 105 copies: 35 for To/Cc
+recipients and 70 for Bcc recipients, in 79 user folders.
+
+To add a new test case, copy a new .eml file into inputTestEmailFiles. It is
+picked up and tested automatically; no code change is needed.
+
+If inputTestEmailFiles is missing or contains no .eml files, both
+backEndApp.py and the test script stop with:
+
+  ERROR: Test data is not properly set. No .eml files found in ...
+
+3.2 User folders (inputUserFolder)
+
+  * Each user's folder is named after their display name, e.g.
+    "Kath Stenby", "Zoë Ångström", "山田 太郎", "O'Brien, Seán".
+  * Encoded names (e.g. =?utf-8?q?J=C3=BCrgen?=) are decoded to readable
+    text for the folder name ("Jürgen Größmann").
+  * If an email gives only an address (e.g. kath@example.com), the name is
+    looked up from the other emails, so it still goes to "Kath Stenby".
+    With no name anywhere, the address is used (promo-list@example.com).
+  * The characters < > : " / \ | ? * are not allowed in Windows folder
+    names and are replaced with _.
+  * Folders that do not exist yet are created, each with an empty
+    spamFolder inside.
+
+3.3 Resetting the data
+
+  python clear_all_data.py
+
+Deletes every delivered .eml file from inputUserFolder (including the
+spamFolders) and outputUserFolder. All folders are kept. The source emails
+in inputTestEmailFiles are not touched.
+
+
+4. FLOW: RUNNING backEndApp.py
+------------------------------------------------------------------------------
+  python backEndApp.py
+
+  Step 1  Check the test data. If inputTestEmailFiles has no .eml files,
+          print the "Test data is not properly set" error and stop
+          (exit code 1).
+  Step 2  Read every email and build an address -> name list, so bare
+          addresses can be filed under the person's name.
+  Step 3  For each email, in file name order:
+            a. Move the From line to the top (Rule 0).
+            b. Read the To, Cc and Bcc lines.
+            c. To and Cc recipients: write one copy with the Bcc line
+               removed into each recipient's folder (Rule 1).
+            d. Bcc recipients: for each one, write a copy whose Bcc line
+               shows only that recipient (Rule 2). Names that need quotes,
+               e.g. "Semi; Comma, At @ Sign", are quoted correctly.
+            e. A person listed more than once in the same email gets only
+               one copy (To/Cc takes priority over Bcc).
+  Step 4  Print one line per delivered copy, e.g.
+            04_multiple_bcc.eml -> Gina Grant (Bcc)
+
+Notes:
+  * Only the header lines are changed. The body and attachments are copied
+    byte for byte.
+  * Each copy keeps the original file name. Running backEndApp.py again
+    overwrites the same files, so it never creates duplicates.
+
+
+5. RUNNING THE TESTS
+------------------------------------------------------------------------------
+Full run (recommended):
+
+  python test_all.py
+
+  Step 1  clear_all_data.py           clear delivered emails
+  Step 2  backEndApp.py               deliver the test emails
+  Step 3  testCases_emailDelivery.py  Requirement 159 tests (this document)
+  Step 4  backEndApp_check_Spam.py    move spam (Requirement 42)
+  Step 5  testCases_spamCheck.py      Requirement 42 tests
+
+If any step fails, the remaining steps are not run and test_all.py exits
+with that step's error code. All results files from one test_all.py run
+share the same date and time in their names.
+
+Requirement 159 tests only:
+
+  python testCases_emailDelivery.py
+
+(python -m unittest also runs the tests but does not write the results
+file.)
+
+
+6. WHAT testCases_emailDelivery.py TESTS
+------------------------------------------------------------------------------
+6.1 How the test works
+
+  1. Checks the test data first (same "Test data is not properly set"
+     check as backEndApp.py). With no data, no test runs and the results
+     file records the error with OVERALL RESULT: FAIL.
+  2. Works out the expected result independently of backEndApp.py, using
+     Python's standard email parser: who is To, Cc and Bcc on each email,
+     and which folder each person's copy should be in.
+  3. Runs backEndApp.py into a new temporary folder. The real
+     inputUserFolder is never read or changed by the tests. The temporary
+     folder is deleted afterwards.
+  4. Runs the 12 test cases below. Each test case makes one check per
+     email, recipient or folder, so a failure names exactly which email
+     and recipient failed, e.g.
+       email=04_multiple_bcc.eml, type=BCC, recipient=henry.hill@example.com
+
+6.2 Test cases
+
+  TC   Test case                                 What it checks         Checks*
+  ---  ----------------------------------------  ---------------------  -------
+  01   test_to_and_cc_recipients_receive_email   Every To and Cc            35
+                                                 recipient has the
+                                                 email in their folder
+  02   test_bcc_recipients_receive_email         Every Bcc recipient        70
+                                                 has the email in their
+                                                 folder
+  03   test_only_bcc_recipients_get_bcc_copy     Reverse test: copies       19
+                                                 showing a Bcc line went
+                                                 only to that email's
+                                                 Bcc recipients (one
+                                                 check per email)
+  04   test_only_to_cc_recipients_get_cc_copy    Reverse test: the copy     19
+                                                 with no Bcc line went
+                                                 only to the To and Cc
+                                                 recipients (one check
+                                                 per email)
+  05   test_to_and_cc_copies_show_no_bcc         Rule 1: To/Cc copies       35
+                                                 have no Bcc line
+  06   test_bcc_copy_shows_only_own_address      Rule 2: each Bcc copy      70
+                                                 shows only that
+                                                 person's own address
+  07   test_from_line_is_first                   Rule 0: From is the       105
+                                                 first line of every
+                                                 copy
+  08   test_from_to_cc_subject_unchanged         From, To, Cc, Subject     105
+                                                 and Message-ID are
+                                                 unchanged
+  09   test_body_and_attachments_unchanged       Body and attachments      105
+                                                 are byte-for-byte the
+                                                 same as the original
+  10   test_every_user_folder_has_spam_folder    Every user folder has      79
+                                                 a spamFolder
+  11   test_spam_folders_are_empty               No email is in any         79
+                                                 spamFolder (the spam
+                                                 check is not part of
+                                                 this requirement)
+  12   test_running_again_creates_no_duplicates  Running the delivery        1
+                                                 again adds no files
+                                                                         -----
+                                                 Total checks              722
+
+  * Check counts are for the current 19 test emails. They change
+    automatically when test emails are added or removed.
+
+6.3 Reverse tests (TC 03 and 04)
+
+TC 01 and 02 prove each listed person received the email. The reverse
+tests prove nobody else did:
+  * TC 03 fails if anyone who is not a Bcc recipient receives a copy
+    showing a Bcc line (a Bcc leak), or a Bcc recipient is missing theirs.
+  * TC 04 fails if anyone who is not a To or Cc recipient receives the
+    To/Cc copy (for example the sender getting their own email), or a
+    To/Cc recipient is missing it.
+To and Cc recipients receive the same copy, so TC 04 covers both.
+
+
+7. RESULTS FILE
+------------------------------------------------------------------------------
+Each run writes test_Results_Req_159_YYYY_MM_DD_HHhr_MMmin.txt in the
+project folder, named with the 24-hour US Mountain time (MST/MDT) when the
+run started, e.g. test_Results_Req_159_2026_12_10_09hr_13min.txt.
+
+The file contains:
+  * Header: script, start time, test data folder, number of test emails.
+  * One entry per test case: TC number, PASS or FAIL, description, checks
+    passed and failed, and for each failure the email, recipient type and
+    recipient.
+  * Summary: test cases run / passed / failed, total checks, the checks
+    broken down by category, duration, and OVERALL RESULT (PASS or FAIL).
+
+Summary categories (expected values with the current data):
+
+  To recipients                                                   :  100
+  CC recipients                                                   :   75
+  BCC recipients                                                  :  350
+  Whole email (reverse test where users did not receive BCC copy) :   19
+  Whole email (reverse test where users did not receive CC copy)  :   19
+  User folder exists (spamFolder)                                 :   79
+  User (spamFolder) emails                                        :    0
+                                         (79 spamFolders checked, expect 0)
+  Re-run (no duplicates)                                          :    1
+
+The To, CC and BCC lines count every check about one recipient (TC 01, 02,
+05, 06, 07, 08, 09), grouped by how that person was addressed. Someone
+listed in both To and Cc counts as To.
+
+A run in the same minute as an earlier one overwrites that minute's file.
+
+
+8. NOTES AND LIMITATIONS
+------------------------------------------------------------------------------
+  * The tests check backEndApp.py's behaviour in a temporary folder, not the
+    contents of the real inputUserFolder. Both use the same backEndApp.py
+    code.
+  * The test script needs backEndApp.py in the same folder (it imports it).
+  * Spam handling is not part of this requirement; see
+    Testing_Doc_Req_42.txt.
+==============================================================================

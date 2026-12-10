@@ -1,0 +1,16 @@
+From: Dave Diaz <dave.diaz@example.com>
+To: QA Team <qa-team@example.com>
+Cc: Kath Stenby <kath@example.com>
+Bcc: Gina Grant <gina.grant@example.com>, Henry Hill <henry.hill@example.com>
+Subject: Holiday schedule
+Date: Fri, 04 Dec 2026 08:00:00 -0700
+Message-ID: <04_multiple_bcc.1796396400@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Team,
+
+Here is the on-call schedule for the holidays.
+
+Dave

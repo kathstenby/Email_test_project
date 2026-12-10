@@ -1,0 +1,19 @@
+Return-Path: <user@spamEmail.com>
+From: Account Security Team <user@spamEmail.com>
+Reply-To: user@spamEmail.com
+To: kath@example.com
+Subject: Your account will be suspended - verify now
+Date: Sun, 06 Dec 2026 18:09:00 -0700
+Message-ID: <14_spam_account_alert.1796605740@spamemail.com>
+X-Spam-Flag: YES
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Customer,
+
+We detected unusual activity. Verify your account within 24 hours or it will =
+be closed:
+http://account-verify.example/login
+
+Account Security Team

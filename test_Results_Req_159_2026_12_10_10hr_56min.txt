@@ -1,0 +1,76 @@
+==============================================================================
+TEST RESULTS - REQUIREMENT 159: EMAIL DELIVERY (To / Cc / Bcc)
+==============================================================================
+Script     : testCases_emailDelivery.py
+Run started: 2026-12-10 10:56 MST (Mountain time)
+Test data  : C:\Users\kath\Documents\Email_test_project\inputTestEmailFiles
+Emails     : 19 test email(s)
+
+TEST CASES
+------------------------------------------------------------------------------
+TC-01  PASS  test_to_and_cc_recipients_receive_email
+            Every To and Cc recipient has the email in their folder.
+            Checks: 35 passed, 0 failed
+
+TC-02  PASS  test_bcc_recipients_receive_email
+            Every Bcc recipient has the email in their folder.
+            Checks: 70 passed, 0 failed
+
+TC-03  PASS  test_only_bcc_recipients_get_bcc_copy
+            Reverse test: only the Bcc recipients received a Bcc copy.
+            Checks: 19 passed, 0 failed
+
+TC-04  PASS  test_only_to_cc_recipients_get_cc_copy
+            Reverse test: only the To and Cc recipients received the To/Cc copy.
+            Checks: 19 passed, 0 failed
+
+TC-05  PASS  test_to_and_cc_copies_show_no_bcc
+            To and Cc copies show no Bcc line (rule 1).
+            Checks: 35 passed, 0 failed
+
+TC-06  PASS  test_bcc_copy_shows_only_own_address
+            Each Bcc copy shows only that recipient's own Bcc address (rule 2).
+            Checks: 70 passed, 0 failed
+
+TC-07  PASS  test_from_line_is_first
+            The From line is the first line of every copy.
+            Checks: 105 passed, 0 failed
+
+TC-08  PASS  test_from_to_cc_subject_unchanged
+            From, To, Cc, Subject and Message-ID are unchanged.
+            Checks: 105 passed, 0 failed
+
+TC-09  PASS  test_body_and_attachments_unchanged
+            Message body and attachments are identical to the original.
+            Checks: 105 passed, 0 failed
+
+TC-10  PASS  test_every_user_folder_has_spam_folder
+            Every user folder has a spamFolder.
+            Checks: 79 passed, 0 failed
+
+TC-11  PASS  test_spam_folders_are_empty
+            No emails are in any spamFolder (the spam check is not run yet).
+            Checks: 79 passed, 0 failed
+
+TC-12  PASS  test_running_again_creates_no_duplicates
+            Running the delivery a second time creates no duplicate files.
+            Checks: 1 passed, 0 failed
+
+==============================================================================
+SUMMARY
+==============================================================================
+Test cases run    : 12
+Test cases passed : 12
+Test cases failed : 0
+Individual checks : 722 (722 passed, 0 failed)
+    To recipients                                                   :  100 (100 passed, 0 failed)
+    CC recipients                                                   :   75 (75 passed, 0 failed)
+    BCC recipients                                                  :  350 (350 passed, 0 failed)
+    Whole email (reverse test where users did not receive BCC copy) :   19 (19 passed, 0 failed)
+    Whole email (reverse test where users did not receive CC copy)  :   19 (19 passed, 0 failed)
+    User folder exists (spamFolder)                                 :   79 (79 passed, 0 failed)
+    User (spamFolder) emails                                        :    0 (79 spamFolders checked: 79 passed, 0 failed)
+    Re-run (no duplicates)                                          :    1 (1 passed, 0 failed)
+Duration          : 0.85 seconds
+OVERALL RESULT    : PASS
+==============================================================================

@@ -1,0 +1,17 @@
+From: Carol Chen <carol.chen@example.com>
+To: Kath Stenby <kath@example.com>
+Cc: Bob Brown <bob.brown@example.com>, Erin Evans <erin.evans@example.com>
+Bcc: Frank Ford <frank.ford@example.com>
+Subject: Regression run results
+Date: Thu, 03 Dec 2026 17:05:00 -0700
+Message-ID: <03_to_cc_bcc.1796342700@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Kath,
+
+Last night's regression run passed 412 of 415 tests. The three failures are a=
+ll in the export module.
+
+Carol

@@ -1,0 +1,67 @@
+==============================================================================
+TEST RESULTS - REQUIREMENT 42: USER IDENTIFIED SPAM
+==============================================================================
+Script     : testCases_spamCheck.py
+Run started: 2026-12-10 10:56 MST (Mountain time)
+Test data  : C:\Users\kath\Documents\Email_test_project\inputTestEmailFiles
+Emails     : 19 test email(s)
+
+TEST CASES
+------------------------------------------------------------------------------
+TC-01  PASS  test_test_data_has_spam
+            The test data contains at least one spam email to check.
+            Checks: 1 passed, 0 failed
+
+TC-02  PASS  test_spam_moved_to_spam_folder
+            Every To, Cc and Bcc recipient of a spam email has it in their spamFolder.
+            Checks: 6 passed, 0 failed
+
+TC-03  PASS  test_spam_removed_from_main_folder
+            No spam email is left in any recipient's main folder.
+            Checks: 6 passed, 0 failed
+
+TC-04  PASS  test_spam_unchanged_after_move
+            Each spam email in a spamFolder is byte-for-byte the copy that was delivered.
+            Checks: 6 passed, 0 failed
+
+TC-05  PASS  test_non_spam_stays_in_main_folder
+            Email that is not spam stays in the main folder, not the spamFolder.
+            Checks: 99 passed, 0 failed
+
+TC-06  PASS  test_only_spam_recipients_have_spam
+            Reverse test: each spamFolder holds exactly that user's spam, nothing else.
+            Checks: 79 passed, 0 failed
+
+TC-07  PASS  test_spam_folder_email_count
+            The total number of emails in all spamFolders is as expected.
+            Checks: 1 passed, 0 failed
+
+TC-08  PASS  test_rerun_spam_check_no_duplicates
+            Running the spam check again changes nothing (no duplicates).
+            Checks: 1 passed, 0 failed
+
+TC-09  PASS  test_redeliver_then_spam_check_no_duplicates
+            Delivering all mail again, then the spam check, creates no duplicates.
+            Checks: 1 passed, 0 failed
+
+==============================================================================
+SUMMARY
+==============================================================================
+Test cases run    : 9
+Test cases passed : 9
+Test cases failed : 0
+Individual checks : 200 (200 passed, 0 failed)
+    Test data contains spam                                     :    1 (1 passed, 0 failed)
+    To recipients (spam moved to spamFolder)                    :    4 (4 passed, 0 failed)
+    CC recipients (spam moved to spamFolder)                    :    1 (1 passed, 0 failed)
+    BCC recipients (spam moved to spamFolder)                   :    1 (1 passed, 0 failed)
+    Spam removed from user's main folder                        :    6 (6 passed, 0 failed)
+    Spam email unchanged after move                             :    6 (6 passed, 0 failed)
+    Non-spam email stays in user's main folder                  :   99 (99 passed, 0 failed)
+    Reverse test where users did not receive spam in spamFolder :   79 (79 passed, 0 failed)
+    User (spamFolder) emails                                    :    6 (expected 6: 1 passed, 0 failed)
+    Re-run spam check (no duplicates)                           :    1 (1 passed, 0 failed)
+    Re-deliver + spam check (no duplicates)                     :    1 (1 passed, 0 failed)
+Duration          : 0.61 seconds
+OVERALL RESULT    : PASS
+==============================================================================
